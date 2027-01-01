@@ -45,7 +45,7 @@ export default async function HomePage() {
       <nav className="nav"><div className="container nav-inner">
         <Link className="brand" href="#top"><span className="brand-mark">S</span><span>STANCY GROUP</span></Link>
         <div className="nav-links"><a href="#services">Services</a><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-        <a className="nav-cta" href="https://github.com/danielstancy10-cyber" target="_blank" rel="noreferrer">Connect ↗</a>
+        <a className="nav-cta" href="https://wa.me/2349072988982" target="_blank" rel="noreferrer">WhatsApp ↗</a>
       </div></nav>
 
       <header className="hero"><div className="container hero-grid">
@@ -81,7 +81,7 @@ export default async function HomePage() {
 
       <section id="about" className="section-anchor"><div className="container">
         <div className="section-head"><div><span className="eyebrow">Meet the founder</span><h2>Technology with a business-first mindset.</h2></div></div>
-        <div className="cta-card compact"><div><h2>Stancy Daniel</h2><p>Founder of Stancy Group · Nigeria · English</p><p>I focus on web development, AI automation, digital systems and recruitment landing pages. I enjoy turning complex business needs into clear, useful digital solutions and collaborating with teams to deliver practical outcomes.</p></div><a className="btn btn-secondary" href="https://github.com/danielstancy10-cyber" target="_blank" rel="noreferrer">View GitHub ↗</a></div>
+        <div className="cta-card compact"><div><h2>Stancy Daniel</h2><p>Founder of Stancy Group · Nigeria · English</p><p>I focus on web development, AI automation, digital systems and recruitment landing pages. I enjoy turning complex business needs into clear, useful digital solutions and collaborating with teams to deliver practical outcomes.</p></div><a className="btn btn-secondary" href="https://wa.me/2349072988982" target="_blank" rel="noreferrer">Chat on WhatsApp ↗</a></div>
       </div></section>
 
       <section id="process" className="section-anchor"><div className="container">
@@ -89,9 +89,10 @@ export default async function HomePage() {
         <div className="process">{process.map(([title,description],index)=><article className="step" key={title}><div className="step-number">0{index+1}</div><h3>{title}</h3><p>{description}</p></article>)}</div>
       </div></section>
 
-      <section id="contact" className="cta"><div className="container"><div className="cta-card"><div><h2>Have a project in mind?</h2><p>Tell me what you're building, where you're getting stuck and what outcome you want to achieve. Let's explore the right next step.</p></div><a className="btn btn-primary" href="https://github.com/danielstancy10-cyber" target="_blank" rel="noreferrer">Start a conversation ↗</a></div></div></section>
+      <section id="contact" className="cta"><div className="container"><div className="cta-card"><div><h2>Have a project in mind?</h2><p>Tell me what you're building, where you're getting stuck and what outcome you want to achieve. Let's explore the right next step.</p></div><a className="btn btn-primary" href="https://wa.me/2349072988982" target="_blank" rel="noreferrer">Chat on WhatsApp ↗</a></div></div></section>
 
-      <footer><div className="container footer-inner"><span>© {new Date().getFullYear()} Stancy Group. All rights reserved.</span><span><a href="https://github.com/danielstancy10-cyber" target="_blank" rel="noreferrer">GitHub</a> · <a href="#top">Back to top ↑</a></span></div></footer>
+      <a className="whatsapp-float" href="https://wa.me/2349072988982" target="_blank" rel="noreferrer" aria-label="Chat with Stancy Group on WhatsApp">WhatsApp ↗</a>
+      <footer><div className="container footer-inner"><span>© {new Date().getFullYear()} Stancy Group. All rights reserved.</span><span><a href="https://wa.me/2349072988982" target="_blank" rel="noreferrer">WhatsApp</a> · <a href="#top">Back to top ↑</a></span></div></footer>
     </main>
   );
 }
