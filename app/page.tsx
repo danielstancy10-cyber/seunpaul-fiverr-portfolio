@@ -10,10 +10,10 @@ const services = [
 ];
 
 const projects = [
-  { name: "Autoproptor.pro", type: "AI / software platform", detail: "Engineering-team experience contributing to a digital product. Project details and contribution scope can be discussed." },
-  { name: "PURE Yoga", type: "Digital brand reference", detail: "A selected project reference included in the portfolio." },
-  { name: "SoulCycle", type: "Digital brand reference", detail: "A selected project reference included in the portfolio." },
-  { name: "Equinox Fitness Club", type: "Digital brand reference", detail: "A selected project reference included in the portfolio." },
+  { name: "Autoproptor.pro", type: "AI / software platform", detail: "Engineering-team experience contributing to a digital product. Project details and contribution scope can be discussed.", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85", alt: "Analytics dashboard on a computer screen" },
+  { name: "PURE Yoga", type: "Digital brand reference", detail: "Selected brand reference. This image is illustrative, not a project screenshot.", image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&q=85", alt: "Yoga and wellness studio" },
+  { name: "SoulCycle", type: "Digital brand reference", detail: "Selected brand reference. This image is illustrative, not a project screenshot.", image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=85", alt: "Indoor cycling and fitness studio" },
+  { name: "Equinox Fitness Club", type: "Digital brand reference", detail: "Selected brand reference. This image is illustrative, not a project screenshot.", image: "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1200&q=85", alt: "Modern premium fitness club" },
 ];
 
 const process = [
@@ -60,7 +60,7 @@ export default function HomePage() {
 
       <section id="work" className="section-anchor"><div className="container">
         <div className="section-head"><div><span className="eyebrow">Selected experience</span><h2>Projects and platforms.</h2></div><p>A selection of project references and experience. Specific responsibilities and deliverables can be clarified for each engagement.</p></div>
-        <div className="work-index-grid">{projects.map((project,index)=><article className="work-index-card" key={project.name}><span className="project-num">0{index+1} / {project.type}</span><h2>{project.name}</h2><p>{project.detail}</p></article>)}</div>
+        <div className="work-index-grid">{projects.map((project,index)=><article className="work-index-card" key={project.name}><div style={{position:"relative",overflow:"hidden",borderRadius:"14px",marginBottom:"22px",aspectRatio:"16 / 9",background:"#142033"}}><img src={project.image} alt={project.alt} loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/><span style={{position:"absolute",left:"12px",bottom:"12px",padding:"6px 10px",borderRadius:"999px",background:"rgba(5,10,18,.78)",color:"#dcecff",fontSize:"11px",letterSpacing:".08em"}}>ILLUSTRATIVE VISUAL</span></div><span className="project-num">0{index+1} / {project.type}</span><h2>{project.name}</h2><p>{project.detail}</p></article>)}</div>
       </div></section>
 
       <section id="about" className="section-anchor"><div className="container">
