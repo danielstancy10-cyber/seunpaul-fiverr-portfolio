@@ -297,3 +297,11 @@ section{padding:82px 0}.section-head h2{max-width:690px}.section-head p{color:#a
 .recruitment-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:22px;padding:18px 20px;border:1px solid rgba(165,255,0,.25);border-radius:16px;background:rgba(165,255,0,.045)}.recruitment-bottom p{margin:0;color:#d7e0d3;font-size:13px;font-weight:750}.recruitment-bottom a{color:#a5ff00;font-size:12px;font-weight:950}
 @media(max-width:900px){.recruitment-cards{grid-template-columns:1fr 1fr}.recruitment-card:last-child{grid-column:1/-1}.recruitment-card:last-child .recruit-graphic{height:190px}}
 @media(max-width:620px){.recruitment-cards{grid-template-columns:1fr}.recruitment-card:last-child{grid-column:auto}.recruit-graphic{height:200px}.recruitment-bottom{align-items:flex-start;flex-direction:column}.recruit-card-copy p{min-height:0}}
+
+/* Real photography for recruitment showcase cards */
+.recruitment-card .recruit-graphic{padding:0;display:block;background:#151a15;isolation:isolate}
+.recruitment-card .recruit-graphic:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(0deg,rgba(4,8,5,.82),transparent);z-index:1;pointer-events:none}
+.recruitment-card .recruit-graphic img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block;transition:transform .55s ease}
+.recruitment-card:hover .recruit-graphic img{transform:scale(1.045)}
+.recruitment-card .photo-caption{position:absolute;z-index:2;left:18px;bottom:16px;color:white;font-size:11px;font-weight:850;letter-spacing:.02em;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+@media(max-width:620px){.recruitment-card .recruit-graphic img{min-height:205px}}
