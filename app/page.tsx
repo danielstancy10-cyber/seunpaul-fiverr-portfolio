@@ -38,7 +38,8 @@ const process = [
   ["Improve", "Review performance, fix friction and identify the next useful improvement."],
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { projects, source } = await getProjects();
   return (
     <main id="top">
       <nav className="nav"><div className="container nav-inner">
