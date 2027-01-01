@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { prisma } from "@/lib/prisma";
 
 const services = [
   ["01", "Web development", "Responsive websites, business platforms, landing pages and digital experiences built around clear business goals."],
@@ -9,12 +10,26 @@ const services = [
   ["06", "Conversion funnels", "Clear journeys from first impression to enquiry, registration and onboarding."],
 ];
 
-const projects = [
-  { name: "AutoProspector Pro", type: "AI prospecting platform", detail: "AI-powered prospecting, targeting, CRM, outreach and follow-up automation. Engineering-team experience.", image: "https://autoprospector.pro/favicon.ico", alt: "AutoProspector Pro brand icon", href: "https://autoprospector.pro/", visual: "Official brand asset" },
-  { name: "PURE Yoga", type: "Wellness / digital brand", detail: "Selected portfolio reference. Replace with an authorised project screenshot when available.", image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&q=85", alt: "Yoga and wellness studio", href: "", visual: "Illustrative visual" },
-  { name: "SoulCycle", type: "Fitness / digital brand", detail: "Official SoulCycle studio imagery used as a visual reference, not as a screenshot of my own work.", image: "https://images.ctfassets.net/u860i9c783wb/5spiBVg5kYtXQ05tVwihsh/a3d38c8e1ac6b06e1722d0f90c43206e/ImageryUpdates-04.jpg?f=bottom&fit=fill&q=75&w=1200", alt: "SoulCycle riders in a studio cycling class", href: "https://www.soul-cycle.com/", visual: "Official website image" },
-  { name: "Equinox Connect", type: "Member portal / login", detail: "EQX Connect login portal reference. The supplied URL is a sign-in page; this is its official login background.", image: "https://equinox.interactgo.com/resourceFiles/3ea14724-ec5b-41ab-bdf6-75c940cfc644/themes/48d222cc-f4ef-45ab-a097-a9c04d7410c4/images/loginbackground.png?tv=54", alt: "Equinox Connect portal background", href: "https://equinox.interactgo.com/login", visual: "Official portal image" },
+const fallbackProjects = [
+  { title: "AutoProspector Pro", category: "AI prospecting platform", description: "AI-powered prospecting, targeting, CRM, outreach and follow-up automation. Engineering-team experience.", imageUrl: "https://autoprospector.pro/favicon.ico", videoUrl: "https://autoprospector.pro/", tags: ["AI", "Prospecting", "Automation"] },
+  { title: "PURE Yoga", category: "Wellness / digital brand", description: "Selected portfolio reference. Replace with an authorised project screenshot when available.", imageUrl: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&q=85", videoUrl: null, tags: ["Wellness", "Yoga"] },
+  { title: "SoulCycle", category: "Fitness / digital brand", description: "Official SoulCycle studio imagery used as a visual reference, not as a screenshot of my own work.", imageUrl: "https://images.ctfassets.net/u860i9c783wb/5spiBVg5kYtXQ05tVwihsh/a3d38c8e1ac6b06e1722d0f90c43206e/ImageryUpdates-04.jpg?f=bottom&fit=fill&q=75&w=1200", videoUrl: "https://www.soul-cycle.com/", tags: ["Fitness", "Digital"] },
+  { title: "Equinox Connect", category: "Member portal / login", description: "EQX Connect login portal reference. The supplied URL is a sign-in page; this is its official login background.", imageUrl: "https://equinox.interactgo.com/resourceFiles/3ea14724-ec5b-41ab-bdf6-75c940cfc644/themes/48d222cc-f4ef-45ab-a097-a9c04d7410c4/images/loginbackground.png?tv=54", videoUrl: "https://equinox.interactgo.com/login", tags: ["Portal", "Fitness"] },
 ];
+
+async function getProjects() {
+  try {
+    const records = await prisma.project.findMany({
+      where: { published: true },
+      orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
+      select: { id: true, title: true, category: true, description: true, imageUrl: true, videoUrl: true, tags: true, visualType: true, animation: true },
+    });
+    if (records.length) return { projects: records, source: "Live database" };
+  } catch (error) {
+    console.error("Unable to load portfolio projects from Neon:", error);
+  }
+  return { projects: fallbackProjects, source: "Featured projects" };
+}
 
 const process = [
   ["Discover", "Understand the business, audience, current tools and the outcome that matters."],
@@ -59,8 +74,8 @@ export default function HomePage() {
       </div></section>
 
       <section id="work" className="section-anchor"><div className="container">
-        <div className="section-head"><div><span className="eyebrow">Selected experience</span><h2>Projects and platforms.</h2></div><p>A selection of project references and experience. Specific responsibilities and deliverables can be clarified for each engagement.</p></div>
-        <div className="work-index-grid">{projects.map((project,index)=><article className="work-index-card" key={project.name}><a href={project.href || "#contact"} target={project.href ? "_blank" : undefined} rel={project.href ? "noreferrer" : undefined} aria-label={`View ${project.name}`} style={{display:"block",position:"relative",overflow:"hidden",borderRadius:"14px",marginBottom:"22px",aspectRatio:"16 / 9",background:"#142033"}}><img src={project.image} alt={project.alt} loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/><span style={{position:"absolute",left:"12px",bottom:"12px",padding:"6px 10px",borderRadius:"999px",background:"rgba(5,10,18,.82)",color:"#dcecff",fontSize:"11px",letterSpacing:".08em"}}>{project.visual}</span></a><span className="project-num">0{index+1} / {project.type}</span><h2>{project.name}</h2><p>{project.detail}</p>{project.href && <a href={project.href} target="_blank" rel="noreferrer">Visit website ↗</a>}</article>)}</div>
+        <div className="section-head"><div><span className="eyebrow">Selected experience · {source}</span><h2>Projects and platforms.</h2></div><p>A selection of project references and experience. Specific responsibilities and deliverables can be clarified for each engagement.</p></div>
+        <div className="work-index-grid">{projects.map((project,index)=><article className="work-index-card" key={project.id || project.title}><div style={{display:"block",position:"relative",overflow:"hidden",borderRadius:"14px",marginBottom:"22px",aspectRatio:"16 / 9",background:"linear-gradient(135deg,#10233d,#182b38)",border:"1px solid rgba(255,255,255,.08)"}}>{project.imageUrl ? <img src={project.imageUrl} alt={`${project.title} project visual`} loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/> : <div style={{height:"100%",display:"grid",placeItems:"center",color:"#b9d5ff",fontSize:"clamp(28px,5vw,52px)",fontWeight:700,letterSpacing:".12em"}}>{project.title.slice(0,2).toUpperCase()}</div>}<span style={{position:"absolute",left:"12px",bottom:"12px",padding:"6px 10px",borderRadius:"999px",background:"rgba(5,10,18,.82)",color:"#dcecff",fontSize:"11px",letterSpacing:".08em"}}>{project.visualType === "animation" ? "Project preview" : "Project visual"}</span></div><span className="project-num">0{index+1} / {project.category}</span><h2>{project.title}</h2><p>{project.description}</p>{project.tags?.length ? <p className="project-tags">{project.tags.join(" · ")}</p> : null}{project.videoUrl?.startsWith("http") && <a href={project.videoUrl} target="_blank" rel="noreferrer">View project ↗</a>}</article>)}</div>
       </div></section>
 
       <section id="about" className="section-anchor"><div className="container">
