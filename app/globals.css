@@ -276,3 +276,24 @@ section{padding:82px 0}.section-head h2{max-width:690px}.section-head p{color:#a
 .founder-photo-frame{display:block;position:relative;overflow:hidden}
 .founder-portrait{width:100%;height:100%;min-height:300px;object-fit:cover;object-position:center 30%;display:block;filter:grayscale(1)}
 @media(max-width:620px){.founder-portrait{min-height:220px}}
+
+/* Recruitment-first homepage project showcases */
+.recruitment-showcase{background:linear-gradient(180deg,#080d09,#0b100c)}
+.recruitment-showcase .section-head{align-items:end}
+.recruitment-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.recruitment-card{min-width:0;overflow:hidden;border-radius:23px;border:1px solid rgba(255,255,255,.13);background:#111713;transition:transform .25s,border-color .25s}
+.recruitment-card:hover{transform:translateY(-5px);border-color:rgba(165,255,0,.55)}
+.recruit-card-top{height:48px;padding:0 17px;display:flex;align-items:center;justify-content:space-between;font-size:9px;letter-spacing:.12em;font-weight:950;color:#10140e;background:#a5ff00}
+.recruit-card-top b{font-size:9px;opacity:.65}
+.recruit-graphic{height:220px;position:relative;overflow:hidden;padding:24px;display:flex;align-items:center}
+.recruit-card-lime .recruit-graphic{background:radial-gradient(circle at 80% 30%,rgba(165,255,0,.32),transparent 32%),linear-gradient(135deg,#1c2c15,#0b100c)}
+.recruit-graphic-title{font-size:clamp(30px,3vw,44px);font-weight:950;letter-spacing:-.07em;line-height:.94;position:relative;z-index:1}.recruit-graphic-title em{font-style:normal;color:#a5ff00}
+.candidate-stack{position:absolute;right:18px;bottom:25px;display:flex;align-items:center;flex-wrap:wrap;max-width:150px}
+.candidate-stack i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin-left:-8px;border:2px solid #142014;background:#d8ffad;color:#15220d;font-size:11px;font-style:normal;font-weight:950}.candidate-stack i:nth-child(2){background:#d9c7ff}.candidate-stack i:nth-child(3){background:#ffd1ad}.candidate-stack span{width:100%;text-align:right;color:#d8e7d1;font-size:9px;margin-top:9px}
+.recruit-card-purple .recruit-card-top{background:#c5a3ff}.recruit-card-purple .recruit-graphic{justify-content:center;background:radial-gradient(circle at center,rgba(174,124,255,.25),transparent 54%),#171021}
+.orbit{position:absolute;width:175px;height:175px;border:1px solid rgba(202,170,255,.55);border-radius:50%;transform:rotate(-25deg) scaleY(.48)}.orbit-a{transform:rotate(25deg) scaleY(.48)}.orbit-b{transform:rotate(-25deg) scaleY(.48)}.orbit-core{width:100px;height:100px;border-radius:50%;display:grid;place-content:center;text-align:center;background:#c5a3ff;color:#1a1025;font-size:13px;font-weight:950;line-height:1.1;box-shadow:0 0 50px rgba(197,163,255,.25)}.orbit-label{position:absolute;right:20px;bottom:20px;color:#e0d1ff;font-size:10px;font-weight:800}
+.recruit-card-orange .recruit-card-top{background:#ffb36c}.recruit-card-orange .recruit-graphic{display:block;background:radial-gradient(circle at 85% 20%,rgba(255,156,75,.24),transparent 35%),linear-gradient(135deg,#29180e,#130d09)}.graduate-title{font-size:34px;line-height:.95;letter-spacing:-.06em;font-weight:950}.graduate-title em{font-style:normal;color:#ffb36c}.graduate-path{position:absolute;left:20px;right:20px;bottom:22px;display:flex;align-items:center;justify-content:space-between;gap:4px}.graduate-path span{padding:7px 8px;border:1px solid rgba(255,179,108,.4);border-radius:8px;color:#ffcfaa;font-size:8px;font-weight:900}.graduate-path b{color:#ffb36c;font-size:13px}
+.recruit-card-copy{padding:20px}.recruit-card-copy>span{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:#a5ff00;font-weight:950}.recruit-card-copy h3{font-size:21px;line-height:1.12;letter-spacing:-.04em;margin:9px 0}.recruit-card-copy p{font-size:12px;line-height:1.7;color:#b4beb2;min-height:62px}.recruit-card-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.recruit-card-tags i{font-style:normal;font-size:9px;padding:6px 8px;border:1px solid rgba(255,255,255,.14);border-radius:99px;color:#dce5d9}
+.recruitment-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:22px;padding:18px 20px;border:1px solid rgba(165,255,0,.25);border-radius:16px;background:rgba(165,255,0,.045)}.recruitment-bottom p{margin:0;color:#d7e0d3;font-size:13px;font-weight:750}.recruitment-bottom a{color:#a5ff00;font-size:12px;font-weight:950}
+@media(max-width:900px){.recruitment-cards{grid-template-columns:1fr 1fr}.recruitment-card:last-child{grid-column:1/-1}.recruitment-card:last-child .recruit-graphic{height:190px}}
+@media(max-width:620px){.recruitment-cards{grid-template-columns:1fr}.recruitment-card:last-child{grid-column:auto}.recruit-graphic{height:200px}.recruitment-bottom{align-items:flex-start;flex-direction:column}.recruit-card-copy p{min-height:0}}
